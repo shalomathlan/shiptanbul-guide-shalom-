@@ -1,0 +1,469 @@
+מעולה—הכנתי עבורך גרסה חדשה עם מחליף שפה HE / EN / FR, מרכז עזרה בחלונות, וואטסאפ שנפתח בהודעה בשפת הממשק, ושמירה על הפלטה החדשה (בז׳/כחול כהה/שחור/תכלת/צהוב). הקופונים וה־ref נשארו כמו שביקשת.
+
+הדבק את הקובץ הבא (מחליף את הקיים):
+
+```html
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="title">מדריך הזמנה – SHIPTANBUL</title>
+<style>
+  :root{
+    --bg:#f2efe6; --ink:#0e0e0e; --muted:#5e5e5e;
+    --card:#ffffff; --line:#e6e2d8;
+    --blue:#1f3b5b; --blue-2:#8fb9db;
+    --accent:#f5c400; --accent-2:#ffe178;
+    --chip:#f4f1e9; --ok:#2f9e44; --warn:#b77900; --danger:#e03131;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;max-width:1060px;margin:auto;padding:24px}
+  header{background:linear-gradient(135deg,#fff,#f1efe7);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:16px;text-align:center}
+  h1{margin:0 0 6px;font-size:2rem;color:var(--blue)}
+  h2{margin:28px 0 14px;font-size:1.6rem;color:var(--blue)}
+  h3{margin:18px 0 10px;font-size:1.12rem}
+  .notice{color:var(--warn);font-weight:700}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.03);text-align:center}
+  nav.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .btn{display:inline-block;background:var(--accent);color:#000;text-decoration:none;padding:10px 14px;border-radius:12px;font-weight:700;border:1px solid #e3c100;transition:.15s}
+  .btn:hover{background:var(--accent-2);transform:translateY(-1px)}
+  .ghost{background:#fff;border:1px solid var(--line)}
+  .lang{margin-inline-start:auto;background:#fff;border:1px solid var(--line)}
+  .lang.active{background:var(--blue-2);border-color:#7eb0d6}
+  .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .col{flex:1 1 280px;max-width:480px}
+  .step{counter-increment:step;position:relative;padding-top:6px}
+  .step h3{padding-inline-start:32px}
+  .step h3::before{content:counter(step) ".";position:absolute;inset-inline-start:0;top:2px;color:var(--blue);font-weight:800}
+  .icon{width:16px;height:16px;position:absolute;inset-inline-start:16px;top:10px}
+
+  /* Lists centered and tidy */
+  ul{list-style-position:inside;padding:0;margin:10px 0}
+
+  /* Coupon grid */
+  .coupon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;justify-items:center}
+  .coupon{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:360px;padding:14px 16px;border-radius:14px;border:2px solid var(--blue-2);background:#fff;box-shadow:0 6px 18px rgba(31,59,91,.08);cursor:pointer;transition:.15s}
+  .coupon:hover{transform:translateY(-2px)}
+  .coupon .code{font-weight:900;background:var(--chip);padding:10px 14px;border-radius:10px;border:1px dashed #d9d2c2}
+  .coupon .label{font-size:1rem;color:var(--ink)}
+  .coupon .save{font-weight:800;color:var(--ok)}
+
+  /* Promos */
+  .promos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .promo{background:linear-gradient(135deg,#ffffff,#f7f4ec);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .promo h4{margin:0 0 6px;font-size:1.1rem;color:var(--blue)}
+  .promo .pct{font-size:1.8rem;font-weight:900}
+  .promo .brand{font-weight:800}
+  .promo .country{color:var(--muted)}
+
+  /* Floating promo pill */
+  .promo-fab{position:fixed;inset-inline-end:18px;bottom:86px;z-index:60;background:#0e2a47;color:#fff;border-radius:999px;padding:10px 16px;box-shadow:0 10px 24px rgba(0,0,0,.18);display:flex;align-items:center;gap:8px}
+  .promo-fab .badge{background:#ffe178;color:#000;font-weight:800;border-radius:999px;padding:4px 8px}
+  .promo-fab button{background:transparent;border:0;color:#fff;cursor:pointer}
+
+  /* WhatsApp FAB */
+  .fab-wa{position:fixed;inset-inline-start:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;box-shadow:0 6px 16px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .fab-wa:hover{filter:brightness(1.05)}
+  .fab-wa svg{width:28px;height:28px;fill:#fff}
+  .disclaimer{font-size:.95rem;color:var(--muted)}
+
+  /* Toast for copy feedback */
+  .toast{position:fixed;inset-inline:0;bottom:24px;margin:auto;background:#0e0e0e;color:#fff;padding:10px 16px;border-radius:999px;width:max-content;box-shadow:0 10px 24px rgba(0,0,0,.25);display:none}
+  .toast.show{display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 data-i18n="heroTitle">מדריך ההזמנה – עם קודי קופון והמלצות של שלום</h1>
+  <p class="notice" data-i18n="heroNotice">שימו לב: זהו מדריך אישי + קופונים והמלצות בלבד – אינו האתר הרשמי של חברת השילוח.</p>
+</header>
+
+<nav class="tools card" aria-label="ניווט מהיר">
+  <a class="btn" href="#steps" data-i18n="navSteps">שלבים להזמנה</a>
+  <a class="btn" href="#coupons" data-i18n="navCoupons">קופונים</a>
+  <a class="btn" href="#help" data-i18n="navHelp">מרכז עזרה</a>
+  <a class="btn" href="#faq" data-i18n="navFAQ">שאלות נפוצות</a>
+  <a class="btn" href="#contact" data-i18n="navContact">צור קשר</a>
+
+  <!-- language switcher -->
+  <button class="btn lang active" id="lang-he" onclick="setLang('he')">HE</button>
+  <button class="btn lang" id="lang-en" onclick="setLang('en')">EN</button>
+  <button class="btn lang" id="lang-fr" onclick="setLang('fr')">FR</button>
+</nav>
+
+<!-- Promos section (fills empty space nicely) -->
+<section class="card" id="promos">
+  <h2>דילים בולטים היום</h2>
+  <div class="promos">
+    <div class="promo">
+      <div class="pct">-70%</div>
+      <div class="brand">ZARA Linen Collection</div>
+      <div class="country">יוון</div>
+      <div class="disclaimer">דוגמה למבצע חם – בדקו באתר המותג.</div>
+    </div>
+    <div class="promo">
+      <div class="pct">-60%</div>
+      <div class="brand">H&M Summer</div>
+      <div class="country">יוון</div>
+      <div class="disclaimer">פריטים נבחרים.</div>
+    </div>
+    <div class="promo">
+      <div class="pct">-50%</div>
+      <div class="brand">NIKE Clearance</div>
+      <div class="country">ארה"ב</div>
+      <div class="disclaimer">מבצעי סוף עונה.</div>
+    </div>
+    <div class="promo">
+      <div class="pct">-40%</div>
+      <div class="brand">GAP – EXTRA</div>
+      <div class="country">ארה"ב</div>
+      <div class="disclaimer">קוד בחנות במידת הצורך.</div>
+    </div>
+  </div>
+</section>
+
+<section id="coupons"" class="card">
+  <h2 data-i18n="couponTitle">קודי קופון להנחה</h2>
+  <p data-i18n="couponIntro">לחצו על הקוד להעתקה מיידית. מזינים את הקוד בשלב התשלום מהמחסן לישראל – ומקבלים עד 20% הנחה על עמלת העסקה.</p>
+
+  <div class="coupon-grid" role="list">
+    <button class="coupon" role="listitem" onclick="copyCode('SHALOMUS')" aria-label="Copy SHALOMUS">
+      <span class="label">לארה״ב</span>
+      <span class="code">SHALOMUS</span>
+      <span class="save">20% OFF</span>
+    </button>
+    <button class="coupon" role="listitem" onclick="copyCode('SHALOMGR')" aria-label="Copy SHALOMGR">
+      <span class="label">ליוון</span>
+      <span class="code">SHALOMGR</span>
+      <span class="save">15% OFF</span>
+    </button>
+  </div>
+</section>
+
+<section id="help" class="card">
+  <h2 data-i18n="helpTitle">מרכז עזרה – נושאים</h2>
+  <div class="grid">
+    <div class="topic" onclick="openModal('mTax')"><h4 data-i18n="topicTax">מכס ומע״מ</h4><div class="disclaimer" data-i18n="topicTaxSub">מה מחייבים ומתי</div></div>
+    <div class="topic" onclick="openModal('mCombine')"><h4 data-i18n="topicCombine">איחוד חבילות</h4><div class="disclaimer" data-i18n="topicCombineSub">איך ומתי משתלם</div></div>
+    <div class="topic" onclick="openModal('mForbidden')"><h4 data-i18n="topicForbidden">מוצרים אסורים</h4><div class="disclaimer" data-i18n="topicForbiddenSub">מה אי אפשר לשלוח</div></div>
+    <div class="topic" onclick="openModal('mInsurance')"><h4 data-i18n="topicInsurance">ביטוח ושבירות</h4><div class="disclaimer" data-i18n="topicInsuranceSub">כיסוי ופתיחת קריאה</div></div>
+    <div class="topic" onclick="openModal('mTracking')"><h4 data-i18n="topicTracking">מעקב ומשלוח</h4><div class="disclaimer" data-i18n="topicTrackingSub">עדכוני סטטוס</div></div>
+    <div class="topic" onclick="openModal('mAddress')"><h4 data-i18n="topicAddress">טעויות בכתובת</h4><div class="disclaimer" data-i18n="topicAddressSub">שכחתי TROY/טלפון</div></div>
+    <div class="topic" onclick="openModal('mReturns')"><h4 data-i18n="topicReturns">החזרות</h4><div class="disclaimer" data-i18n="topicReturnsSub">איך מחזירים לחנות</div></div>
+    <div class="topic" onclick="openModal('mSizing')"><h4 data-i18n="topicSizing">מידות</h4><div class="disclaimer" data-i18n="topicSizingSub">טיפים להתאמה</div></div>
+    <div class="topic" onclick="openModal('mVolW')"><h4 data-i18n="topicVolW">משקל נפחי</h4><div class="disclaimer" data-i18n="topicVolWSub">למה זה חשוב</div></div>
+    <div class="topic" onclick="openModal('mChangeIL')"><h4 data-i18n="topicChangeIL">שינוי כתובת בישראל</h4><div class="disclaimer" data-i18n="topicChangeILSub">מתי ואיך</div></div>
+  </div>
+</section>
+
+<!-- Example modal (others follow same pattern) -->
+<div id="mTax" class="modal" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <header><h3 data-i18n="mTaxTitle">מכס ומע״מ</h3><button class="close" onclick="closeModal('mTax')" data-i18n="close">סגור</button></header>
+    <details open><summary data-i18n="mTaxQ1">מתי משלמים מס?</summary><p data-i18n="mTaxA1">לפי סוג המוצר ושוויו לפי החשבונית. שמרו קבלות והצהירו אמת למניעת עיכובים.</p></details>
+    <details><summary data-i18n="mTaxQ2">דמי משלוח נכללים בשווי?</summary><p data-i18n="mTaxA2">לעיתים כן—טוב לשמור פירוט נפרד כדי לחשב נכון.</p></details>
+  </div>
+</div>
+
+<!-- (המודלים הנוספים זהים מבנית; ניתן לשכפל ולעדכן טקסטים) -->
+<div id="mCombine" class="modal" role="dialog" aria-modal="true"><div class="dialog">
+  <header><h3 data-i18n="mCombineTitle">איחוד חבילות</h3><button class="close" onclick="closeModal('mCombine')" data-i18n="close">סגור</button></header>
+  <details open><summary data-i18n="mCombineQ1">מתי כדאי לאחד?</summary><p data-i18n="mCombineA1">כשזה מוזיל לעומת משלוח בנפרד—בדקו משקל נפחי מול בפועל.</p></details>
+  <details><summary data-i18n="mCombineQ2">עלות וזמן אחסון</summary><p data-i18n="mCombineA2">לרוב יש עמלת איחוד וחלון אחסון מוגבל—בדקו במדיניות המחסן.</p></details>
+</div></div>
+
+<div id="mForbidden" class="modal" role="dialog" aria-modal="true"><div class="dialog">
+  <header><h3 data-i18n="mForbiddenTitle">מוצרים אסורים</h3><button class="close" onclick="closeModal('mForbidden')" data-i18n="close">סגור</button></header>
+  <details open><summary data-i18n="mForbiddenQ1">דוגמאות נפוצות</summary><p data-i18n="mForbiddenA1">חומרים דליקים, אירוסולים, סוללות ליתיום מסוימות, מזון מתכלה ותכשירים מסוכנים.</p></details>
+</div></div>
+
+<div id="mInsurance" class="modal" role="dialog" aria-modal="true"><div class="dialog">
+  <header><h3 data-i18n="mInsuranceTitle">ביטוח ושבירות</h3><button class="close" onclick="closeModal('mInsurance')" data-i18n="close">סגור</button></header>
+  <details open><summary data-i18n="mInsuranceQ1">איך מוסיפים ביטוח?</summary><p data-i18n="mInsuranceA1">בוחרים בעת פתיחת המשלוח מהמחסן. מומלץ לתעד בתמונות.</p></details>
+</div></div>
+
+<div id="mTracking" class="modal" role="dialog" aria-modal="true"><div class="dialog">
+  <header><h3 data-i18n="mTrackingTitle">מעקב ומשלוח</h3><button class="close" onclick="closeModal('mTracking')" data-i18n="close">סגור</button></header>
+  <details open><summary data-i18n="mTrackingQ1">איך מקבלים מספר מעקב?</summary><p data-i18n="mTrackingA1">יופיע אחרי פתיחת המשלוח במחסן; עוקבים באתר המשלח.</p></details>
+</div></div>
+
+<div id="mAddress" class="modal" role="dialog" aria-modal="true"><div class="dialog">
+  <header><h3 data-i18n="mAddressTitle">טעויות בכתובת</h3><button class="close" onclick="closeModal('mAddress')" data-i18n="close">סגור</button></header>
+  <details open><summary data-i18n="mAddressQ1">שכחתי TROY</summary><p data-i18n="mAddressA1">פנו למחסן עם מספר הזמנה—מוסיפים ידנית; ייתכן עיכוב.</p></details>
+</div></div>
+
+<div id="mReturns" class="modal" role="dialog" aria-modal="true"><div class="dialog">
+  <header><h3 data-i18n="mReturnsTitle">החזרות</h3><button class="close" onclick="closeModal('mReturns')" data-i18n="close">סגור</button></header>
+  <details open><summary data-i18n="mReturnsQ1">איך מחזירים?</summary><p data-i18n="mReturnsA1">שומרים אריזה, מדפיסים תווית החזרה (אם יש), ושולחים דרך המחסן.</p></details>
+</div></div>
+
+<div id="mSizing" class="modal" role="dialog" aria-modal="true"><div class="dialog">
+  <header><h3 data-i18n="mSizingTitle">בחירת מידות</h3><button class="close" onclick="closeModal('mSizing')" data-i18n="close">סגור</button></header>
+  <details open><summary data-i18n="mSizingQ1">להימנע מהחזרות</summary><p data-i18n="mSizingA1">טבלת מידות מותג, חוות דעת, והשוואה לבגד דומה.</p></details>
+</div></div>
+
+<div id="mVolW" class="modal" role="dialog" aria-modal="true"><div class="dialog">
+  <header><h3 data-i18n="mVolWTitle">משקל נפחי</h3><button class="close" onclick="closeModal('mVolW')" data-i18n="close">סגור</button></header>
+  <details open><summary data-i18n="mVolWQ1">מה זה?</summary><p data-i18n="mVolWA1">חיוב לפי נפח כשחבילה גדולה אך קלה—אריזה הדוקה חוסכת כסף.</p></details>
+</div></div>
+
+<div id="mChangeIL" class="modal" role="dialog" aria-modal="true"><div class="dialog">
+  <header><h3 data-i18n="mChangeILTitle">שינוי כתובת בישראל</h3><button class="close" onclick="closeModal('mChangeIL')" data-i18n="close">סגור</button></header>
+  <details open><summary data-i18n="mChangeILQ1">מתי ואיך?</summary><p data-i18n="mChangeILA1">אפשר לעדכן לפני יציאת החבילה מהמחסן; אחרי יציאה—לפי מדיניות המשלח.</p></details>
+</div></div>
+
+<section id="faq" class="card">
+  <h2 data-i18n="faqTitle">שאלות נפוצות</h2>
+  <details><summary data-i18n="faq1Q">האם האתר הזה שייך ל-SHIPTANBUL?</summary><p class="disclaimer" data-i18n="faq1A">לא—זהו מדריך אישי + קופונים והמלצות של שלום.</p></details>
+  <details><summary data-i18n="faq2Q">איפה לכתוב את ה-TROY NUMBER?</summary><p data-i18n="faq2A">בשדה Address Line 2 בהזמנה באתר הזר; זהו מספר הטלפון שמופיע באזור האישי ב-SHIPTANBUL.</p></details>
+  <details><summary data-i18n="faq3Q">מתי מזינים קוד קופון?</summary><p data-i18n="faq3A">בשלב התשלום על המשלוח מהמחסן בחו״ל לישראל.</p></details>
+</section>
+
+<section id="contact" class="card">
+  <h2 data-i18n="contactTitle">צור קשר</h2>
+  <div class="row">
+    <div class="col">
+      <div><strong>Email</strong> — <a id="emailLink" href="mailto:shalomathlan@gmail.com">shalomathlan@gmail.com</a></div>
+    </div>
+    <div class="col">
+      <div><strong>WhatsApp</strong> — <a id="waTel" href="tel:+972528678709">+972-52-867-8709</a></div>
+    </div>
+  </div>
+  <p class="disclaimer" data-i18n="contactNote">לכל שאלה אפשר לפנות למייל או לוואטסאפ.</p>
+</section>
+
+<footer class="disclaimer">
+  <p>© Shalom — Guide & Coupons. Not an official SHIPTANBUL website.</p>
+</footer>
+
+<!-- WhatsApp floating action -->
+<a id="waFab" class="fab-wa" target="_blank" aria-label="Open WhatsApp" href="#">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19.1 17.6c-.3-.1-1-.5-1.1-.6-.1 0-.2-.1-.3.1-.1.1-.3.4-.4.5-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.5-.9-.8-.7-1.3-1.6-1.5-1.9-.1-.3 0-.4.1-.6.1-.1.2-.2.4-.4.1-.2.2-.3.3-.5.1-.2 0-.3-.1-.6l-.8-2c-.1-.3-.3-.4-.6-.4H11c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.7 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.2-.3-.2-.8-.4z"/><path d="M26.9 5.1A13.9 13.9 0 0016 .7C7.9.7 1.2 7.4 1.2 15.5c0 2.7.7 5.3 2.1 7.6l-1.4 5 5.1-1.3c2.1 1.1 4.5 1.7 7 1.7 8.1 0 14.8-6.7 14.8-14.8 0-4-1.5-7.7-4.3-10.4zM16 27.6c-2.4 0-4.8-.7-6.9-1.9l-.5-.3-3 .8.8-3-.3-.5c-1.2-2-1.9-4.4-1.9-6.9C4.2 8.6 9.8 3 16 3s11.8 5.6 11.8 12.5S22.9 27.6 16 27.6z"/></svg>
+</a>
+
+<script>
+/* ===== Multilingual strings ===== */
+const STR = {
+  he: {
+    title:"מדריך הזמנה – SHIPTANBUL",
+    heroTitle:"מדריך ההזמנה – עם קודי קופון והמלצות של שלום",
+    heroNotice:"שימו לב: זהו מדריך אישי + קופונים והמלצות בלבד – אינו האתר הרשמי של חברת השילוח.",
+    navSteps:"שלבים להזמנה", navCoupons:"קופונים", navHelp:"מרכז עזרה", navFAQ:"שאלות נפוצות", navContact:"צור קשר",
+    stepsTitle:"שלבים לביצוע ההזמנה",
+    step1Title:'הרשמה באתר של <a href="https://shiptanbul.com/?ref=Shalomathlan" target="_blank" rel="noopener">SHIPTANBUL</a>',
+    step1Text:'היכנסו לאתר והקליקו על "התחילו כאן". מלאו את הפרטים באנגלית: שם פרטי ומשפחה, אימייל, טלפון נייד, וסיסמה. לאחר מכן הזינו את הכתובת שלכם בישראל, סמנו תנאי שימוש, וקבלו מייל עם קוד אימות.',
+    step2Title:"קבלת הכתובת בחו״ל",
+    step2Text:"בחשבון יופיעו: טלפון יווני/אמריקאי, עיר/מחוז/שכונה, מיקוד וכתובת מלאה. ה-TROY NUMBER הוא מזהה אישי ומופיע בסוף הכתובת—מעתיקים אותו במדויק לשדה Address Line 2.",
+    tipSaveAddr:'טיפ: אפשר לשמור את הכתובת בשם “מחסן משלוחים” לקניות הבאות.',
+    step3Title:"פתיחת חשבון באתר הזר",
+    step3Text:"ודאו שאתם באתר המדינה הזרה (לא הישראלי). פותחים חשבון עם הכתובת שקיבלתם, האימייל והטלפון שלכם.",
+    step4Title:"ביצוע ההזמנה",
+    step4Text:"בשלב ההזמנה באתר הזר, הזינו ככתובת המשלוח את הכתובת הזרה שסיפקנו ואת מספר הטלפון הזר. בשדה <strong>Address Line 2</strong> הוסיפו את ה-<strong>TROY NUMBER</strong> שהוא מספר הטלפון שלכם כפי שמופיע באזור האישי ב-<strong>SHIPTANBUL</strong>.",
+    precheckTitle:"בדיקה אחרונה לפני תשלום",
+    precheckName:"שם מקבל: כפי שכתוב בחשבונכם",
+    precheckPhone:"טלפון: המספר הזר שסופק",
+    precheckAddr2:"Address Line 2: כולל TROY NUMBER",
+    precheckExample:"דוגמה: רכישה ב-ZARA.",
+    couponTitle:"קודי קופון להנחה",
+    couponIntro:"לחצו על הקוד להעתקה מיידית. מזינים את הקוד בשלב התשלום מהמחסן לישראל – ומקבלים עד 20% הנחה על עמלת העסקה.",
+    couponUS:'לארה״ב – ',
+    couponGR:'ליוון – ',
+    helpTitle:"מרכז עזרה – נושאים",
+    topicTax:"מכס ומע״מ", topicTaxSub:"מה מחייבים ומתי",
+    topicCombine:"איחוד חבילות", topicCombineSub:"איך ומתי משתלם",
+    topicForbidden:"מוצרים אסורים", topicForbiddenSub:"מה אי אפשר לשלוח",
+    topicInsurance:"ביטוח ושבירות", topicInsuranceSub:"כיסוי ופתיחת קריאה",
+    topicTracking:"מעקב ומשלוח", topicTrackingSub:"עדכוני סטטוס",
+    topicAddress:"טעויות בכתובת", topicAddressSub:"שכחתי TROY/טלפון",
+    topicReturns:"החזרות", topicReturnsSub:"איך מחזירים לחנות",
+    topicSizing:"מידות", topicSizingSub:"טיפים להתאמה",
+    topicVolW:"משקל נפחי", topicVolWSub:"למה זה חשוב",
+    topicChangeIL:"שינוי כתובת בישראל", topicChangeILSub:"מתי ואיך",
+    mTaxTitle:"מכס ומע״מ", mTaxQ1:"מתי משלמים מס?", mTaxA1:"לפי סוג המוצר ושוויו לפי החשבונית. שמרו קבלות והצהירו אמת למניעת עיכובים.",
+    mTaxQ2:"דמי משלוח נכללים בשווי?", mTaxA2:"לעיתים כן—טוב לשמור פירוט נפרד כדי לחשב נכון.",
+    mCombineTitle:"איחוד חבילות", mCombineQ1:"מתי כדאי לאחד?", mCombineA1:"כשזה מוזיל לעומת משלוח בנפרד—בדקו משקל נפחי מול בפועל.",
+    mCombineQ2:"עלות וזמן אחסון", mCombineA2:"לרוב יש עמלת איחוד וחלון אחסון מוגבל—בדקו במדיניות המחסן.",
+    mForbiddenTitle:"מוצרים אסורים", mForbiddenQ1:"דוגמאות נפוצות", mForbiddenA1:"חומרים דליקים, אירוסולים, סוללות ליתיום מסוימות, מזון מתכלה ותכשירים מסוכנים.",
+    mInsuranceTitle:"ביטוח ושבירות", mInsuranceQ1:"איך מוסיפים ביטוח?", mInsuranceA1:"בוחרים בעת פתיחת המשלוח מהמחסן. מומלץ לתעד בתמונות.",
+    mTrackingTitle:"מעקב ומשלוח", mTrackingQ1:"איך מקבלים מספר מעקב?", mTrackingA1:"יופיע אחרי פתיחת המשלוח במחסן; עוקבים באתר המשלח.",
+    mAddressTitle:"טעויות בכתובת", mAddressQ1:"שכחתי TROY", mAddressA1:"פנו למחסן עם מספר הזמנה—מוסיפים ידנית; ייתכן עיכוב.",
+    mReturnsTitle:"החזרות", mReturnsQ1:"איך מחזירים?", mReturnsA1:"שומרים אריזה, תווית החזרה ושולחים דרך המחסן.",
+    mSizingTitle:"בחירת מידות", mSizingQ1:"להימנע מהחזרות", mSizingA1:"טבלת מידות מותג, חוות דעת, השוואה לבגד דומה.",
+    mVolWTitle:"משקל נפחי", mVolWQ1:"מה זה?", mVolWA1:"חיוב לפי נפח כשחבילה גדולה אך קלה—אריזה הדוקה חוסכת כסף.",
+    mChangeILTitle:"שינוי כתובת בישראל", mChangeILQ1:"מתי ואיך?", mChangeILA1:"אפשר לעדכן לפני יציאת החבילה; אחרי יציאה—לפי מדיניות המשלח.",
+    faqTitle:"שאלות נפוצות", faq1Q:"האם האתר הזה שייך ל-SHIPTANBUL?", faq1A:"לא—זהו מדריך אישי + קופונים והמלצות של שלום.",
+    faq2Q:"איפה לכתוב את ה-TROY NUMBER?", faq2A:"בשדה Address Line 2; זהו מספר הטלפון באזור האישי ב-SHIPTANBUL.",
+    faq3Q:"מתי מזינים קוד קופון?", faq3A:"בשלב התשלום על המשלוח מהמחסן בחו״ל לישראל.",
+    contactTitle:"צור קשר", contactNote:"לכל שאלה אפשר לפנות למייל או לוואטסאפ.",
+    close:"סגור",
+    waMsg:"היי שלום אני רוצה לבצע הזמנה ויש לי שאלה"
+  },
+  en: {
+    title:"Order Guide – SHIPTANBUL",
+    heroTitle:"Order Guide – with coupons and tips by Shalom",
+    heroNotice:"Note: personal guide + coupons. Not the official shipping website.",
+    navSteps:"Steps", navCoupons:"Coupons", navHelp:"Help Center", navFAQ:"FAQ", navContact:"Contact",
+    stepsTitle:"Order steps",
+    step1Title:'Sign up at <a href="https://shiptanbul.com/?ref=Shalomathlan" target="_blank" rel="noopener">SHIPTANBUL</a>',
+    step1Text:'Click “Get Started”. Fill in English: first/last name, email, mobile, password. Add your Israel address, accept T&C, verify by email.',
+    step2Title:"Get your foreign address",
+    step2Text:"Your account shows a local phone (GR/US), city/region/neighborhood, ZIP and full address. Copy the TROY NUMBER to Address Line 2 exactly.",
+    tipSaveAddr:'Tip: save it as “Shipping Warehouse” for future orders.',
+    step3Title:"Create an account on the foreign site",
+    step3Text:"Make sure you’re on the right country site. Use the provided address, your email and phone.",
+    step4Title:"Place the order",
+    step4Text:"At checkout, use the provided foreign address and foreign phone. In <strong>Address Line 2</strong> add the <strong>TROY NUMBER</strong> (your phone shown in your SHIPTANBUL account).",
+    precheckTitle:"Final check before paying",
+    precheckName:"Recipient name: exactly as in your account",
+    precheckPhone:"Phone: the provided foreign number",
+    precheckAddr2:"Address Line 2: includes TROY NUMBER",
+    precheckExample:"Example: ZARA purchase.",
+    couponTitle:"Coupon codes",
+    couponIntro:"Click a code to copy. Enter it when paying for shipping from the warehouse to Israel — get up to 20% off the service fee.",
+    couponUS:"USA — ",
+    couponGR:"Greece — ",
+    helpTitle:"Help Center – Topics",
+    topicTax:"Taxes & VAT", topicTaxSub:"When and how",
+    topicCombine:"Combine parcels", topicCombineSub:"When it’s worth it",
+    topicForbidden:"Restricted items", topicForbiddenSub:"What can’t be shipped",
+    topicInsurance:"Insurance & damage", topicInsuranceSub:"Coverage & claims",
+    topicTracking:"Tracking & delivery", topicTrackingSub:"Status updates",
+    topicAddress:"Address mistakes", topicAddressSub:"Missed TROY/phone",
+    topicReturns:"Returns", topicReturnsSub:"Sending back to store",
+    topicSizing:"Sizing", topicSizingSub:"Fit tips",
+    topicVolW:"Volumetric weight", topicVolWSub:"Why it matters",
+    topicChangeIL:"Change IL address", topicChangeILSub:"When & how",
+    mTaxTitle:"Taxes & VAT", mTaxQ1:"When do I pay tax?", mTaxA1:"Depends on item and declared value. Keep invoices.",
+    mTaxQ2:"Do shipping fees count?", mTaxA2:"Sometimes yes—keep a breakdown.",
+    mCombineTitle:"Combine parcels", mCombineQ1:"When to combine?", mCombineA1:"Combine if cheaper than separate—check volumetric vs actual.",
+    mCombineQ2:"Fees & storage time", mCombineA2:"There’s often a fee and limited storage window.",
+    mForbiddenTitle:"Restricted items", mForbiddenQ1:"Common examples", mForbiddenA1:"Flammables, aerosols, certain Li-ion batteries, perishables, hazardous chemicals.",
+    mInsuranceTitle:"Insurance & damage", mInsuranceQ1:"Add insurance?", mInsuranceA1:"Choose at warehouse shipment creation; document with photos.",
+    mTrackingTitle:"Tracking & delivery", mTrackingQ1:"Tracking number?", mTrackingA1:"Appears after shipment is opened at the warehouse.",
+    mAddressTitle:"Address mistakes", mAddressQ1:"Forgot TROY", mAddressA1:"Contact warehouse with order number—add manually; may delay.",
+    mReturnsTitle:"Returns", mReturnsQ1:"How to return", mReturnsA1:"Keep store packaging, print label if any, ship via warehouse.",
+    mSizingTitle:"Sizing", mSizingQ1:"Avoid returns", mSizingA1:"Use size charts, reviews, compare to similar item.",
+    mVolWTitle:"Volumetric weight", mVolWQ1:"What is it?", mVolWA1:"Charge by volume when big but light—tighter packing saves.",
+    mChangeILTitle:"Change IL address", mChangeILQ1:"When & how?", mChangeILA1:"Update before parcel leaves; after—per carrier policy.",
+    faqTitle:"FAQ", faq1Q:"Is this the official SHIPTANBUL site?", faq1A:"No—personal guide + coupons by Shalom.",
+    faq2Q:"Where to put TROY NUMBER?", faq2A:"Address Line 2; it’s your phone shown in SHIPTANBUL.",
+    faq3Q:"When to use coupon?", faq3A:"When paying for shipping from the warehouse to Israel.",
+    contactTitle:"Contact", contactNote:"Email or WhatsApp for any question.",
+    close:"Close",
+    waMsg:"Hi Shalom, I want to place an order and I have a question."
+  },
+  fr: {
+    title:"Guide de commande – SHIPTANBUL",
+    heroTitle:"Guide de commande – avec coupons et conseils par Shalom",
+    heroNotice:"Note : guide personnel + coupons. Pas le site officiel de livraison.",
+    navSteps:"Étapes", navCoupons:"Coupons", navHelp:"Centre d’aide", navFAQ:"FAQ", navContact:"Contact",
+    stepsTitle:"Étapes de commande",
+    step1Title:'Inscription sur <a href="https://shiptanbul.com/?ref=Shalomathlan" target="_blank" rel="noopener">SHIPTANBUL</a>',
+    step1Text:'Cliquez « Commencer ». Remplissez en anglais : prénom/nom, e-mail, mobile, mot de passe. Ajoutez votre adresse en Israël, acceptez les CGU et validez par e-mail.',
+    step2Title:"Réception de l’adresse étrangère",
+    step2Text:"Votre compte affiche un téléphone local (GR/US), ville/région/quartier, code postal et adresse complète. Copiez le TROY NUMBER dans Address Line 2.",
+    tipSaveAddr:'Astuce : enregistrez-la comme « Entrepôt d’expédition ».',
+    step3Title:"Créer un compte sur le site étranger",
+    step3Text:"Assurez-vous d’être sur le bon site pays. Utilisez l’adresse fournie, votre e-mail et votre téléphone.",
+    step4Title:"Passer la commande",
+    step4Text:"Au paiement, utilisez l’adresse étrangère fournie et le téléphone étranger. Dans <strong>Address Line 2</strong>, ajoutez le <strong>TROY NUMBER</strong> (votre téléphone affiché dans votre compte SHIPTANBUL).",
+    precheckTitle:"Vérification finale avant paiement",
+    precheckName:"Nom du destinataire : comme dans votre compte",
+    precheckPhone:"Téléphone : numéro étranger fourni",
+    precheckAddr2:"Address Line 2 : inclut le TROY NUMBER",
+    precheckExample:"Exemple : achat chez ZARA.",
+    couponTitle:"Codes promo",
+    couponIntro:"Cliquez pour copier. Saisissez le code lors du paiement de l’expédition depuis l’entrepôt vers Israël — jusqu’à 20% de réduction sur les frais.",
+    couponUS:"États-Unis — ",
+    couponGR:"Grèce — ",
+    helpTitle:"Centre d’aide – Sujets",
+    topicTax:"Taxes & TVA", topicTaxSub:"Quand et comment",
+    topicCombine:"Regrouper des colis", topicCombineSub:"Quand c’est rentable",
+    topicForbidden:"Articles interdits", topicForbiddenSub:"Ce qui ne peut pas être expédié",
+    topicInsurance:"Assurance & casse", topicInsuranceSub:"Couverture & réclamations",
+    topicTracking:"Suivi & livraison", topicTrackingSub:"Mises à jour",
+    topicAddress:"Erreurs d’adresse", topicAddressSub:"TROY/téléphone manquant",
+    topicReturns:"Retours", topicReturnsSub:"Renvoi à la boutique",
+    topicSizing:"Tailles", topicSizingSub:"Conseils d’ajustement",
+    topicVolW:"Poids volumétrique", topicVolWSub:"Pourquoi c’est important",
+    topicChangeIL:"Changer l’adresse en Israël", topicChangeILSub:"Quand & comment",
+    mTaxTitle:"Taxes & TVA", mTaxQ1:"Quand payer ?", mTaxA1:"Selon l’article et la valeur déclarée. Gardez les factures.",
+    mTaxQ2:"Les frais d’envoi comptent ?", mTaxA2:"Parfois oui — conservez un détail séparé.",
+    mCombineTitle:"Regrouper des colis", mCombineQ1:"Quand regrouper ?", mCombineA1:"Si moins cher que séparé — vérifier poids volumétrique vs réel.",
+    mCombineQ2:"Frais & stockage", mCombineA2:"Souvent des frais et une fenêtre de stockage limitée.",
+    mForbiddenTitle:"Articles interdits", mForbiddenQ1:"Exemples", mForbiddenA1:"Inflammables, aérosols, certaines batteries Li-ion, denrées périssables, produits dangereux.",
+    mInsuranceTitle:"Assurance & casse", mInsuranceQ1:"Ajouter une assurance ?", mInsuranceA1:"À choisir lors de la création d’envoi depuis l’entrepôt; documenter en photos.",
+    mTrackingTitle:"Suivi & livraison", mTrackingQ1:"Numéro de suivi ?", mTrackingA1:"Apparaît après l’ouverture de l’envoi à l’entrepôt.",
+    mAddressTitle:"Erreurs d’adresse", mAddressQ1:"TROY oublié", mAddressA1:"Contacter l’entrepôt avec le n° de commande — ajout manuel; possible délai.",
+    mReturnsTitle:"Retours", mReturnsQ1:"Comment retourner", mReturnsA1:"Conserver l’emballage, étiquette retour si dispo, renvoi via l’entrepôt.",
+    mSizingTitle:"Tailles", mSizingQ1:"Éviter les retours", mSizingA1:"Guide des tailles, avis, comparaison avec un vêtement similaire.",
+    mVolWTitle:"Poids volumétrique", mVolWQ1:"Qu’est-ce que c’est ?", mVolWA1:"Facturation au volume pour colis gros mais légers.",
+    mChangeILTitle:"Changer l’adresse en Israël", mChangeILQ1:"Quand & comment ?", mChangeILA1:"Avant que le colis quitte l’entrepôt ; après — selon le transporteur.",
+    faqTitle:"FAQ", faq1Q:"Site officiel SHIPTANBUL ?", faq1A:"Non — guide personnel + coupons par Shalom.",
+    faq2Q:"Où mettre le TROY NUMBER ?", faq2A:"Address Line 2 ; c’est votre téléphone dans SHIPTANBUL.",
+    faq3Q:"Quand utiliser le code promo ?", faq3A:"Au paiement de l’expédition depuis l’entrepôt vers Israël.",
+    contactTitle:"Contact", contactNote:"E-mail ou WhatsApp pour toute question.",
+    close:"Fermer",
+    waMsg:"Salut Shalom, je souhaite passer une commande et j’ai une question."
+  }
+};
+
+let currentLang='he';
+
+function setLang(l){
+  currentLang=l;
+  // toggle buttons
+  ['he','en','fr'].forEach(k=>{
+    document.getElementById('lang-'+k).classList.toggle('active',k===l);
+  });
+  // text nodes with data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    const val=STR[l][key];
+    if(!val) return;
+    if(key==='step1Title'){ el.innerHTML=val; }
+    else { el.innerHTML=val; }
+  });
+  // dir + lang
+  const rtl = (l==='he');
+  document.documentElement.lang = l;
+  document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+
+  // WhatsApp preset text
+  const msg = encodeURIComponent(STR[l].waMsg);
+  document.getElementById('waFab').href = 'https://wa.me/972528678709?text='+msg;
+
+  // title
+  document.title = STR[l].title;
+}
+
+function copyCode(code){
+  navigator.clipboard.writeText(code).then(()=>{
+    const t=document.getElementById('toast');
+    t.textContent=(currentLang==='he'?('הקוד '+code+' הועתק!'):(currentLang==='fr'?('Code '+code+' copié !'):('Copied '+code+'!')));
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),1600);
+  });
+}
+
+function openModal(id){ document.getElementById(id).setAttribute('open',''); }
+function closeModal(id){ document.getElementById(id).removeAttribute('open'); }
+
+// init
+setLang('he');
+</script>
+<div id="toast" class="toast">הקוד הועתק!</div>
+
+<!-- Floating promo pill -->
+<div class="promo-fab" id="promoFab" role="status">
+  <span class="badge">חדש</span> ZARA Linen -70%
+  <button onclick="document.getElementById('promoFab').style.display='none'" aria-label="סגור">✕</button>
+</div>
+
+</body>
+</html>
+```
+
+רוצה שאוסיף גם “מחשבון משקל נפחי” קטן (קלט אורך/רוחב/גובה/משקל + תוצאה), או טבלת מחירים בסיסית לכל מדינה?
